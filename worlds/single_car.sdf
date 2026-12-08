@@ -1,0 +1,67 @@
+<?xml version="1.0"?>
+<!-- A box car starts 30 m in front of a static radar, faces it, and drives towards it at 5 m/s while turning at 10 deg/s. Used by online_moving_vehicle.py and offline_trajectory.py. -->
+<sdf version="1.10">
+  <world name="single_car">
+    <physics name="1ms" type="dart">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+    <!-- No gravity and no colliders: the vehicles keep their commanded velocity. -->
+    <gravity>0 0 0</gravity>
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+
+    <light type="directional" name="sun">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 50 0 0 0</pose>
+      <diffuse>0.9 0.9 0.9 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <direction>-0.5 0.2 -0.9</direction>
+    </light>
+
+    <!-- Visual-only ground, not a radar target. -->
+    <model name="ground">
+      <static>true</static>
+      <link name="link">
+        <visual name="visual">
+          <pose>0 0 -0.01 0 0 0</pose>
+          <geometry><box><size>120 120 0.01</size></box></geometry>
+          <material><ambient>0.25 0.27 0.3 1</ambient><diffuse>0.25 0.27 0.3 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- The radar: a static marker at the origin looking along +X. -->
+    <model name="radar">
+      <static>true</static>
+      <link name="link">
+        <visual name="marker">
+          <geometry><box><size>0.3 0.3 0.3</size></box></geometry>
+          <material><ambient>0.9 0.2 0.1 1</ambient><diffuse>0.9 0.2 0.1 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- The car faces -X (towards the radar) and drives forward. -->
+    <model name="car">
+      <pose>30 0 0.75 0 0 3.141592653589793</pose>
+      <link name="chassis">
+        <inertial><mass>1500.0</mass><inertia><ixx>1500.0</ixx><iyy>4500.0</iyy><izz>4500.0</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia></inertial>
+        <visual name="body">
+          <geometry><box><size>4 1.8 0.8</size></box></geometry>
+          <material><ambient>0.15 0.35 0.75 1</ambient><diffuse>0.15 0.35 0.75 1</diffuse></material>
+        </visual>
+        <visual name="cabin">
+          <pose>-0.3 0 0.65 0 0 0</pose>
+          <geometry><box><size>2 1.6 0.5</size></box></geometry>
+          <material><ambient>0.2 0.2 0.25 1</ambient><diffuse>0.2 0.2 0.25 1</diffuse></material>
+        </visual>
+      </link>
+      <plugin filename="gz-sim-velocity-control-system" name="gz::sim::systems::VelocityControl">
+        <initial_linear>5.0 0 0</initial_linear>
+        <initial_angular>0 0 0.174533</initial_angular>
+      </plugin>
+    </model>
+  </world>
+</sdf>

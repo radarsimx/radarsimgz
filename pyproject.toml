@@ -1,0 +1,21 @@
+[project]
+name = "radarsimgz"
+version = "0.1.0"
+description = "RadarSimPy examples for Gazebo Sim"
+requires-python = "==3.12.*"
+dependencies = [
+    # RadarSimPy runtime dependencies (the compiled RadarSimPy module itself is
+    # copied into radarsimpy/ by scripts/setup_radarsimpy.py) and the demos'
+    # plotting. Gazebo's Python bindings (gz.sim, gz.transport, gz.msgs) come
+    # from the apt packages, so the virtual environment is created with
+    # --system-site-packages.
+    "numpy",
+    "scipy",
+    "trimesh",
+    "matplotlib",
+]
+
+[tool.uv]
+# Gazebo's bindings are built for the system Python; use it, not a uv-managed one.
+python-preference = "only-system"
+package = false

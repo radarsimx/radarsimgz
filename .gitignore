@@ -1,0 +1,5 @@
+.venv/
+# Compiled RadarSimPy module, copied in by scripts/setup_radarsimpy.py
+/radarsimpy
+__pycache__/
+out/

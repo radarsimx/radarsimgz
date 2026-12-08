@@ -1,0 +1,128 @@
+<?xml version="1.0"?>
+<!-- Highway: an ego sports car at 15 m/s carrying a radar, a pickup ahead, a motorcycle in the passing lane, a truck in the oncoming lane and a tanker parked on the shoulder. Meshes are found through GZ_SIM_RESOURCE_PATH=<repo>/assets. Used by highway_traffic.py and live_transport.py. -->
+<sdf version="1.10">
+  <world name="highway">
+    <physics name="1ms" type="dart">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+    <!-- No gravity and no colliders: the vehicles keep their commanded velocity. -->
+    <gravity>0 0 0</gravity>
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+
+    <light type="directional" name="sun">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 50 0 0 0</pose>
+      <diffuse>0.9 0.9 0.9 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <direction>-0.5 0.2 -0.9</direction>
+    </light>
+
+    <!-- Road surface and lane markings: visual only, not radar targets. -->
+    <model name="road">
+      <static>true</static>
+      <link name="link">
+        <visual name="verge"><pose>100.0 0.0 -0.03 0 0 0</pose><geometry><box><size>300 80 0.01</size></box></geometry><material><ambient>0.25 0.35 0.2 1</ambient><diffuse>0.25 0.35 0.2 1</diffuse></material></visual>
+        <visual name="asphalt"><pose>100.0 2.0 -0.02 0 0 0</pose><geometry><box><size>300 18.0 0.01</size></box></geometry><material><ambient>0.18 0.18 0.2 1</ambient><diffuse>0.18 0.18 0.2 1</diffuse></material></visual>
+        <visual name="edge_0"><pose>100.0 -2.0 -0.01 0 0 0</pose><geometry><box><size>300 0.16000000000000014 0.01</size></box></geometry><material><ambient>0.95 0.95 0.95 1</ambient><diffuse>0.95 0.95 0.95 1</diffuse></material></visual>
+        <visual name="edge_1"><pose>100.0 5.25 -0.01 0 0 0</pose><geometry><box><size>300 0.16000000000000014 0.01</size></box></geometry><material><ambient>0.95 0.95 0.95 1</ambient><diffuse>0.95 0.95 0.95 1</diffuse></material></visual>
+        <visual name="edge_2"><pose>100.0 10.0 -0.01 0 0 0</pose><geometry><box><size>300 0.16000000000000014 0.01</size></box></geometry><material><ambient>0.95 0.95 0.95 1</ambient><diffuse>0.95 0.95 0.95 1</diffuse></material></visual>
+        <visual name="dash_0"><pose>-48.0 1.75 -0.01 0 0 0</pose><geometry><box><size>4 0.16000000000000014 0.01</size></box></geometry><material><ambient>0.95 0.95 0.95 1</ambient><diffuse>0.95 0.95 0.95 1</diffuse></material></visual>
+        <visual name="dash_1"><pose>-36.0 1.75 -0.01 0 0 0</pose><geometry><box><size>4 0.16000000000000014 0.01</size></box></geometry><material><ambient>0.95 0.95 0.95 1</ambient><diffuse>0.95 0.95 0.95 1</diffuse></material></visual>
+        <visual name="dash_2"><pose>-24.0 1.75 -0.01 0 0 0</pose><geometry><box><size>4 0.16000000000000014 0.01</size></box></geometry><material><ambient>0.95 0.95 0.95 1</ambient><diffuse>0.95 0.95 0.95 1</diffuse></material></visual>
+        <visual name="dash_3"><pose>-12.0 1.75 -0.01 0 0 0</pose><geometry><box><size>4 0.16000000000000014 0.01</size></box></geometry><material><ambient>0.95 0.95 0.95 1</ambient><diffuse>0.95 0.95 0.95 1</diffuse></material></visual>
+        <visual name="dash_4"><pose>0.0 1.75 -0.01 0 0 0</pose><geometry><box><size>4 0.16000000000000014 0.01</size></box></geometry><material><ambient>0.95 0.95 0.95 1</ambient><diffuse>0.95 0.95 0.95 1</diffuse></material></visual>
+        <visual name="dash_5"><pose>12.0 1.75 -0.01 0 0 0</pose><geometry><box><size>4 0.16000000000000014 0.01</size></box></geometry><material><ambient>0.95 0.95 0.95 1</ambient><diffuse>0.95 0.95 0.95 1</diffuse></material></visual>
+        <visual name="dash_6"><pose>24.0 1.75 -0.01 0 0 0</pose><geometry><box><size>4 0.16000000000000014 0.01</size></box></geometry><material><ambient>0.95 0.95 0.95 1</ambient><diffuse>0.95 0.95 0.95 1</diffuse></material></visual>
+        <visual name="dash_7"><pose>36.0 1.75 -0.01 0 0 0</pose><geometry><box><size>4 0.16000000000000014 0.01</size></box></geometry><material><ambient>0.95 0.95 0.95 1</ambient><diffuse>0.95 0.95 0.95 1</diffuse></material></visual>
+        <visual name="dash_8"><pose>48.0 1.75 -0.01 0 0 0</pose><geometry><box><size>4 0.16000000000000014 0.01</size></box></geometry><material><ambient>0.95 0.95 0.95 1</ambient><diffuse>0.95 0.95 0.95 1</diffuse></material></visual>
+        <visual name="dash_9"><pose>60.0 1.75 -0.01 0 0 0</pose><geometry><box><size>4 0.16000000000000014 0.01</size></box></geometry><material><ambient>0.95 0.95 0.95 1</ambient><diffuse>0.95 0.95 0.95 1</diffuse></material></visual>
+        <visual name="dash_10"><pose>72.0 1.75 -0.01 0 0 0</pose><geometry><box><size>4 0.16000000000000014 0.01</size></box></geometry><material><ambient>0.95 0.95 0.95 1</ambient><diffuse>0.95 0.95 0.95 1</diffuse></material></visual>
+        <visual name="dash_11"><pose>84.0 1.75 -0.01 0 0 0</pose><geometry><box><size>4 0.16000000000000014 0.01</size></box></geometry><material><ambient>0.95 0.95 0.95 1</ambient><diffuse>0.95 0.95 0.95 1</diffuse></material></visual>
+        <visual name="dash_12"><pose>96.0 1.75 -0.01 0 0 0</pose><geometry><box><size>4 0.16000000000000014 0.01</size></box></geometry><material><ambient>0.95 0.95 0.95 1</ambient><diffuse>0.95 0.95 0.95 1</diffuse></material></visual>
+        <visual name="dash_13"><pose>108.0 1.75 -0.01 0 0 0</pose><geometry><box><size>4 0.16000000000000014 0.01</size></box></geometry><material><ambient>0.95 0.95 0.95 1</ambient><diffuse>0.95 0.95 0.95 1</diffuse></material></visual>
+        <visual name="dash_14"><pose>120.0 1.75 -0.01 0 0 0</pose><geometry><box><size>4 0.16000000000000014 0.01</size></box></geometry><material><ambient>0.95 0.95 0.95 1</ambient><diffuse>0.95 0.95 0.95 1</diffuse></material></visual>
+        <visual name="dash_15"><pose>132.0 1.75 -0.01 0 0 0</pose><geometry><box><size>4 0.16000000000000014 0.01</size></box></geometry><material><ambient>0.95 0.95 0.95 1</ambient><diffuse>0.95 0.95 0.95 1</diffuse></material></visual>
+        <visual name="dash_16"><pose>144.0 1.75 -0.01 0 0 0</pose><geometry><box><size>4 0.16000000000000014 0.01</size></box></geometry><material><ambient>0.95 0.95 0.95 1</ambient><diffuse>0.95 0.95 0.95 1</diffuse></material></visual>
+        <visual name="dash_17"><pose>156.0 1.75 -0.01 0 0 0</pose><geometry><box><size>4 0.16000000000000014 0.01</size></box></geometry><material><ambient>0.95 0.95 0.95 1</ambient><diffuse>0.95 0.95 0.95 1</diffuse></material></visual>
+        <visual name="dash_18"><pose>168.0 1.75 -0.01 0 0 0</pose><geometry><box><size>4 0.16000000000000014 0.01</size></box></geometry><material><ambient>0.95 0.95 0.95 1</ambient><diffuse>0.95 0.95 0.95 1</diffuse></material></visual>
+        <visual name="dash_19"><pose>180.0 1.75 -0.01 0 0 0</pose><geometry><box><size>4 0.16000000000000014 0.01</size></box></geometry><material><ambient>0.95 0.95 0.95 1</ambient><diffuse>0.95 0.95 0.95 1</diffuse></material></visual>
+        <visual name="dash_20"><pose>192.0 1.75 -0.01 0 0 0</pose><geometry><box><size>4 0.16000000000000014 0.01</size></box></geometry><material><ambient>0.95 0.95 0.95 1</ambient><diffuse>0.95 0.95 0.95 1</diffuse></material></visual>
+        <visual name="dash_21"><pose>204.0 1.75 -0.01 0 0 0</pose><geometry><box><size>4 0.16000000000000014 0.01</size></box></geometry><material><ambient>0.95 0.95 0.95 1</ambient><diffuse>0.95 0.95 0.95 1</diffuse></material></visual>
+        <visual name="dash_22"><pose>216.0 1.75 -0.01 0 0 0</pose><geometry><box><size>4 0.16000000000000014 0.01</size></box></geometry><material><ambient>0.95 0.95 0.95 1</ambient><diffuse>0.95 0.95 0.95 1</diffuse></material></visual>
+        <visual name="dash_23"><pose>228.0 1.75 -0.01 0 0 0</pose><geometry><box><size>4 0.16000000000000014 0.01</size></box></geometry><material><ambient>0.95 0.95 0.95 1</ambient><diffuse>0.95 0.95 0.95 1</diffuse></material></visual>
+        <visual name="dash_24"><pose>240.0 1.75 -0.01 0 0 0</pose><geometry><box><size>4 0.16000000000000014 0.01</size></box></geometry><material><ambient>0.95 0.95 0.95 1</ambient><diffuse>0.95 0.95 0.95 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <!-- Lanes (y): ego lane 0, passing lane 3.5, oncoming lane 8, shoulder -4.5. -->
+    <model name="ego">
+      <pose>0 0 0 0 0 0</pose>
+      <link name="body">
+        <inertial><mass>1600.0</mass><inertia><ixx>1600.0</ixx><iyy>4800.0</iyy><izz>4800.0</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia></inertial>
+        <visual name="visual">
+          <geometry><mesh><uri>model://models/lamborgini_aventador.stl</uri></mesh></geometry>
+          <material><ambient>0.8 0.1 0.05 1</ambient><diffuse>0.8 0.1 0.05 1</diffuse></material>
+        </visual>
+      </link>
+      <!-- Speed along the vehicle's heading (body frame), held every step. -->
+      <plugin filename="gz-sim-velocity-control-system" name="gz::sim::systems::VelocityControl">
+        <initial_linear>15.0 0 0</initial_linear>
+      </plugin>
+    </model>
+    <model name="pickup">
+      <pose>27 0 0 0 0 0</pose>
+      <link name="body">
+        <inertial><mass>2500.0</mass><inertia><ixx>2500.0</ixx><iyy>7500.0</iyy><izz>7500.0</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia></inertial>
+        <visual name="visual">
+          <geometry><mesh><uri>model://models/ford_raptor.stl</uri></mesh></geometry>
+          <material><ambient>0.15 0.35 0.75 1</ambient><diffuse>0.15 0.35 0.75 1</diffuse></material>
+        </visual>
+      </link>
+      <!-- Speed along the vehicle's heading (body frame), held every step. -->
+      <plugin filename="gz-sim-velocity-control-system" name="gz::sim::systems::VelocityControl">
+        <initial_linear>10.0 0 0</initial_linear>
+      </plugin>
+    </model>
+    <model name="motorcycle">
+      <pose>15 3.5 0 0 0 0</pose>
+      <link name="body">
+        <inertial><mass>250.0</mass><inertia><ixx>250.0</ixx><iyy>750.0</iyy><izz>750.0</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia></inertial>
+        <visual name="visual">
+          <geometry><mesh><uri>model://models/honda_cb400.stl</uri></mesh></geometry>
+          <material><ambient>0.85 0.75 0.1 1</ambient><diffuse>0.85 0.75 0.1 1</diffuse></material>
+        </visual>
+      </link>
+      <!-- Speed along the vehicle's heading (body frame), held every step. -->
+      <plugin filename="gz-sim-velocity-control-system" name="gz::sim::systems::VelocityControl">
+        <initial_linear>20.0 0 0</initial_linear>
+      </plugin>
+    </model>
+    <model name="truck">
+      <pose>70 8 0 0 0 3.141592653589793</pose>
+      <link name="body">
+        <inertial><mass>12000.0</mass><inertia><ixx>12000.0</ixx><iyy>36000.0</iyy><izz>36000.0</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia></inertial>
+        <visual name="visual">
+          <geometry><mesh><uri>model://models/scania_truck.stl</uri></mesh></geometry>
+          <material><ambient>0.9 0.9 0.9 1</ambient><diffuse>0.9 0.9 0.9 1</diffuse></material>
+        </visual>
+      </link>
+      <!-- Speed along the vehicle's heading (body frame), held every step. -->
+      <plugin filename="gz-sim-velocity-control-system" name="gz::sim::systems::VelocityControl">
+        <initial_linear>15.0 0 0</initial_linear>
+      </plugin>
+    </model>
+    <model name="tanker">
+      <pose>55 -4.5 0 0 0 0</pose>
+      <static>true</static>
+      <link name="body">
+        <visual name="visual">
+          <geometry><mesh><uri>model://models/gasoline_tanker.stl</uri></mesh></geometry>
+          <material><ambient>0.6 0.6 0.62 1</ambient><diffuse>0.6 0.6 0.62 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+  </world>
+</sdf>
